@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>SampleApp — Catalog & Admin</title>
+		<link rel="stylesheet" href="css/style.css" />
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="container">
+				<h1>SampleApp</h1>
+				<p class="tag">Sample DB viewer — products, categories, users, and orders</p>
+			</div>
+		</header>
+
+		<main class="container">
+			<nav class="tabs">
+				<button class="tab-btn active" data-tab="products">Products</button>
+				<button class="tab-btn" data-tab="categories">Categories</button>
+				<button class="tab-btn" data-tab="users">Users</button>
+				<button class="tab-btn" data-tab="orders">Orders</button>
+			</nav>
+
+			<section id="products" class="tab-panel">
+				<div class="toolbar">
+					<button id="refreshProducts">Refresh</button>
+					<button id="showAddProduct">Add Product</button>
+				</div>
+
+				<div id="addProductForm" class="card hidden">
+					<h3>Add Product</h3>
+					<label>Category
+						<select id="productCategory"></select>
+					</label>
+					<label>Name <input id="productName" /></label>
+					<label>Price <input id="productPrice" type="number" step="0.01"/></label>
+					<label>Stock <input id="productStock" type="number"/></label>
+					<div class="form-actions">
+						<button id="addProduct">Save</button>
+						<button id="cancelAddProduct">Cancel</button>
+					</div>
+				</div>
+
+				<div id="productsList" class="card">
+					<h2>Product Catalog</h2>
+					<table>
+						<thead>
+							<tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th></tr>
+						</thead>
+						<tbody id="productsBody"></tbody>
+					</table>
+				</div>
+			</section>
+
+			<section id="categories" class="tab-panel hidden">
+				<div class="card">
+					<h2>Categories</h2>
+					<ul id="categoriesList"></ul>
+				</div>
+			</section>
+
+			<section id="users" class="tab-panel hidden">
+				<div class="card">
+					<h2>Users</h2>
+					<table>
+						<thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Full Name</th><th>Active</th></tr></thead>
+						<tbody id="usersBody"></tbody>
+					</table>
+				</div>
+			</section>
+
+			<section id="orders" class="tab-panel hidden">
+				<div class="card">
+					<h2>Orders</h2>
+					<table>
+						<thead><tr><th>Order ID</th><th>User</th><th>Date</th><th>Status</th><th>Items</th></tr></thead>
+						<tbody id="ordersBody"></tbody>
+					</table>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<div class="container">Sample DB viewer — generated frontend for `SampleApp`</div>
+		</footer>
+
+		<script src="js/app.js"></script>
+	</body>
+</html>
+
